@@ -4798,6 +4798,9 @@
 				"viewer": "Projeleri ve talepleri görüntüleyebilir"
 			}
 		},
+		"widget": {
+			"signedOut": "Kaneo'ya giriş yapın"
+		},
 		"myTasks": {
 			"assigned_one": "{{count}} atanmış",
 			"assigned_other": "{{count}} atanmış",

@@ -4901,6 +4901,9 @@
 			"someone": "Nogen",
 			"commentedOn": "kommenterede på {{target}}"
 		},
+		"widget": {
+			"signedOut": "Log ind på Kaneo"
+		},
 		"myTasks": {
 			"title": "Mine opgaver",
 			"by": {

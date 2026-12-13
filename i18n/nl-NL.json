@@ -4798,6 +4798,9 @@
 				"viewer": "Kan projecten en taken bekijken"
 			}
 		},
+		"widget": {
+			"signedOut": "Log in bij Kaneo"
+		},
 		"myTasks": {
 			"assigned_one": "{{count}} toegewezen",
 			"assigned_other": "{{count}} toegewezen",

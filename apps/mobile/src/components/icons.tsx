@@ -69,7 +69,7 @@ import {
 } from "lucide-react-native";
 import Svg, { Circle as SvgCircle, G, Path } from "react-native-svg";
 
-import { useColors } from "@/theme";
+import { priorityTint, useColors } from "@/theme";
 
 /**
  * The icon names Kaneo stores on projects and workflow columns (`project.icon`, `column.icon`),
@@ -193,7 +193,7 @@ export function ProjectIcon({
   return <Icon size={size} color={color ?? c.muted} strokeWidth={2} />;
 }
 
-const PRIORITY_MARKS: Record<string, number> = {
+export const PRIORITY_MARKS: Record<string, number> = {
   low: 1,
   medium: 2,
   high: 3,
@@ -210,14 +210,7 @@ export function PriorityIcon({
   const c = useColors();
   const filled = (priority && PRIORITY_MARKS[priority]) || 0;
   if (!filled) return <Minus size={size} color={c.muted} strokeWidth={2} />;
-  const tint =
-    priority === "urgent"
-      ? c.priorityUrgent
-      : priority === "high"
-        ? c.priorityHigh
-        : priority === "medium"
-          ? c.priorityMedium
-          : c.priorityLow;
+  const tint = priorityTint(priority, c);
   return (
     <Svg width={size} height={size} viewBox="0 0 14 14">
       {[3, 7, 11].map((x, i) => {

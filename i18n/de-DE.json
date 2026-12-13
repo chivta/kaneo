@@ -4901,6 +4901,9 @@
 			"someone": "Jemand",
 			"commentedOn": "hat {{target}} kommentiert"
 		},
+		"widget": {
+			"signedOut": "Bei Kaneo anmelden"
+		},
 		"myTasks": {
 			"title": "Meine Aufgaben",
 			"by": {

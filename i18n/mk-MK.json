@@ -4901,6 +4901,9 @@
 			"someone": "Некој",
 			"commentedOn": "коментираше на {{target}}"
 		},
+		"widget": {
+			"signedOut": "Најави се во Kaneo"
+		},
 		"myTasks": {
 			"title": "Мои задачи",
 			"by": {

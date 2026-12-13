@@ -4901,6 +4901,9 @@
 			"someone": "Someone",
 			"commentedOn": "commented on {{target}}"
 		},
+		"widget": {
+			"signedOut": "Sign in to Kaneo"
+		},
 		"myTasks": {
 			"title": "My tasks",
 			"by": {

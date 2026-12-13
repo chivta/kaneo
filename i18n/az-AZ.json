@@ -4798,6 +4798,9 @@
 				"viewer": "Layihələrə və tapşırıqlara baxa bilər"
 			}
 		},
+		"widget": {
+			"signedOut": "Kaneo-ya daxil olun"
+		},
 		"myTasks": {
 			"assigned_one": "{{count}} təyin olunub",
 			"assigned_other": "{{count}} təyin olunub",

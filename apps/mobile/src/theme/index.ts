@@ -37,3 +37,16 @@ export function avatarTint(name: string, isDark: boolean) {
   const list = isDark ? avatarDark : avatarLight;
   return list[Math.abs(hash) % list.length];
 }
+
+export function priorityTint(
+  priority: string | null | undefined,
+  c: Palette,
+): string {
+  return priority === "urgent"
+    ? c.priorityUrgent
+    : priority === "high"
+      ? c.priorityHigh
+      : priority === "medium"
+        ? c.priorityMedium
+        : c.priorityLow;
+}

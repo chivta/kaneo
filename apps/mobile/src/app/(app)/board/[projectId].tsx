@@ -53,7 +53,7 @@ import { api } from "@/lib/api/endpoints";
 import type { BoardTask } from "@/lib/api/types";
 import { formatDueShort, isOverdue, ticketId } from "@/lib/format";
 import { useMembers, useWorkspaceLabels, useWorkspaces } from "@/lib/hooks";
-import { qk, useAction } from "@/lib/query";
+import { qk, reloadAssignedTasks, useAction } from "@/lib/query";
 import { useRealtime } from "@/lib/realtime";
 import { useRequiredSession } from "@/lib/session";
 import { STATUS_ARCHIVED, STATUS_PLANNED } from "@/lib/style";
@@ -107,10 +107,10 @@ export default function BoardScreen() {
   // Collapse bursts of realtime hints (a reorder touches many tasks) into one reload.
   useRealtime(`api/ws/${projectId}`, () => {
     if (reloadTimer.current) clearTimeout(reloadTimer.current);
-    reloadTimer.current = setTimeout(
-      () => void client.invalidateQueries({ queryKey: qk.board(projectId) }),
-      400,
-    );
+    reloadTimer.current = setTimeout(() => {
+      void client.invalidateQueries({ queryKey: qk.board(projectId) });
+      reloadAssignedTasks();
+    }, 400);
   });
 
   const lanes = useMemo(

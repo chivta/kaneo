@@ -37,7 +37,7 @@ import { userMessage } from "@/lib/api/client";
 import { api } from "@/lib/api/endpoints";
 import { ticketId } from "@/lib/format";
 import { useMembers } from "@/lib/hooks";
-import { useAction } from "@/lib/query";
+import { reloadAssignedTasks, useAction } from "@/lib/query";
 import { useRealtime } from "@/lib/realtime";
 import { useRequiredSession } from "@/lib/session";
 import { font, useColors } from "@/theme";
@@ -73,6 +73,7 @@ export default function TaskScreen() {
     if (!event.taskId || event.taskId === taskId) {
       void detail.refetch();
       void extras.refetch();
+      reloadAssignedTasks();
     }
   });
 

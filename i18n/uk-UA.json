@@ -5063,6 +5063,9 @@
 			"someone": "Хтось",
 			"commentedOn": "прокоментував {{target}}"
 		},
+		"widget": {
+			"signedOut": "Увійдіть у Kaneo"
+		},
 		"myTasks": {
 			"title": "Мої завдання",
 			"by": {

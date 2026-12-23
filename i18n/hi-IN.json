@@ -4901,6 +4901,9 @@
 			"someone": "कोई",
 			"commentedOn": "ने {{target}} पर टिप्पणी की"
 		},
+		"widget": {
+			"signedOut": "Kaneo में साइन इन करें"
+		},
 		"myTasks": {
 			"title": "मेरे कार्य",
 			"by": {

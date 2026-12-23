@@ -4820,6 +4820,9 @@
 			"someone": "Ai đó",
 			"commentedOn": "đã bình luận về {{target}}"
 		},
+		"widget": {
+			"signedOut": "Đăng nhập vào Kaneo"
+		},
 		"myTasks": {
 			"title": "Công việc của tôi",
 			"by": {

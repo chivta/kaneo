@@ -69,7 +69,7 @@ import {
 } from "lucide-react-native";
 import Svg, { Circle as SvgCircle, G, Path } from "react-native-svg";
 
-import { useColors } from "@/theme";
+import { priorityTint, useColors } from "@/theme";
 
 /**
  * The icon names Kaneo stores on projects and workflow columns (`project.icon`, `column.icon`),
@@ -154,6 +154,12 @@ const STATUS_ICONS: Record<string, string> = {
   planned: "CircleDashed",
 };
 
+/** The stored name of a column's icon: its own, else the default for its slug, if Kaneo draws it. */
+export function statusIconName(status: string, icon?: string | null) {
+  const name = icon || STATUS_ICONS[status];
+  return name && name in NAMED_ICONS ? name : undefined;
+}
+
 /**
  * A workflow column's icon, resolved like the web app: the column's own icon, then the default for
  * its slug, then a check for final columns and a plain circle for the rest. Always muted; Kaneo keeps
@@ -193,7 +199,7 @@ export function ProjectIcon({
   return <Icon size={size} color={color ?? c.muted} strokeWidth={2} />;
 }
 
-const PRIORITY_MARKS: Record<string, number> = {
+export const PRIORITY_MARKS: Record<string, number> = {
   low: 1,
   medium: 2,
   high: 3,
@@ -210,14 +216,7 @@ export function PriorityIcon({
   const c = useColors();
   const filled = (priority && PRIORITY_MARKS[priority]) || 0;
   if (!filled) return <Minus size={size} color={c.muted} strokeWidth={2} />;
-  const tint =
-    priority === "urgent"
-      ? c.priorityUrgent
-      : priority === "high"
-        ? c.priorityHigh
-        : priority === "medium"
-          ? c.priorityMedium
-          : c.priorityLow;
+  const tint = priorityTint(priority, c);
   return (
     <Svg width={size} height={size} viewBox="0 0 14 14">
       {[3, 7, 11].map((x, i) => {

@@ -4798,6 +4798,9 @@
 				"viewer": "可以查看项目和任务"
 			}
 		},
+		"widget": {
+			"signedOut": "登录 Kaneo"
+		},
 		"myTasks": {
 			"assigned_one": "已指派 {{count}} 个",
 			"assigned_other": "已指派 {{count}} 个",

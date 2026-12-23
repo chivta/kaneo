@@ -4716,6 +4716,9 @@
 				"viewer": "프로젝트와 작업 보기 가능"
 			}
 		},
+		"widget": {
+			"signedOut": "Kaneo에 로그인"
+		},
 		"myTasks": {
 			"assigned_other": "{{count}}개 할당됨",
 			"by": {

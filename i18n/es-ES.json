@@ -4982,6 +4982,9 @@
 			"someone": "Alguien",
 			"commentedOn": "ha comentado en {{target}}"
 		},
+		"widget": {
+			"signedOut": "Inicia sesión en Kaneo"
+		},
 		"myTasks": {
 			"title": "Mis tareas",
 			"by": {

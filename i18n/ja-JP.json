@@ -4716,6 +4716,9 @@
 				"viewer": "プロジェクトとタスクの閲覧が可能"
 			}
 		},
+		"widget": {
+			"signedOut": "Kaneo にサインイン"
+		},
 		"myTasks": {
 			"assigned_other": "{{count}}件割り当て済み",
 			"by": {

@@ -4716,6 +4716,9 @@
 				"viewer": "能檢視專案和任務"
 			}
 		},
+		"widget": {
+			"signedOut": "登入 Kaneo"
+		},
 		"myTasks": {
 			"assigned_other": "已指派 {{count}} 個",
 			"by": {

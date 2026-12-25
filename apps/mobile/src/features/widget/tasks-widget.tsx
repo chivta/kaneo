@@ -129,11 +129,11 @@ function TasksWidgetLayout(
               modifiers={[fillMaxWidth(), openURL(item.url)]}
             >
               <Row modifiers={[fillMaxWidth(), padding(inset, 12, inset, 12)]}>
-                <Box modifiers={[padding(0, 2, 10, 0)]}>
+                <Box modifiers={[padding(0, 0, 10, 0)]}>
                   <Image
                     source={{ uri: item.statusDrawable }}
                     tint={c.muted}
-                    modifiers={[size(18, 18)]}
+                    modifiers={[size(22, 22)]}
                   />
                 </Box>
                 <Column modifiers={[fillMaxWidth()]}>
@@ -152,7 +152,7 @@ function TasksWidgetLayout(
                               uri: `priority_empty_${item.priorityMarks}`,
                             }}
                             tint={c.priorityEmpty}
-                            modifiers={[size(14, 14)]}
+                            modifiers={[size(18, 18)]}
                           />
                         ) : null}
                         <Image
@@ -164,7 +164,7 @@ function TasksWidgetLayout(
                               ? item.priorityTint.dark
                               : item.priorityTint.light
                           }
-                          modifiers={[size(14, 14)]}
+                          modifiers={[size(18, 18)]}
                         />
                       </Box>
                     ) : null}

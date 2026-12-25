@@ -89,8 +89,8 @@
 							"description": "Your open tasks, overdue first",
 							"android": {
 								"minWidth": 110,
-								"targetCellWidth": 4,
-								"targetCellHeight": 3
+								"targetCellWidth": 2,
+								"targetCellHeight": 2
 							}
 						}
 					]

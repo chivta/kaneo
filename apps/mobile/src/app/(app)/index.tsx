@@ -1,6 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { router } from "expo-router";
-import { useState } from "react";
+import { router, useLocalSearchParams } from "expo-router";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
@@ -19,7 +19,7 @@ import {
   useNotifications,
   usePendingInvitations,
 } from "@/lib/hooks";
-import { qk } from "@/lib/query";
+import { qk, reloadAssignedTasks } from "@/lib/query";
 import { useRealtime } from "@/lib/realtime";
 import { useSession } from "@/lib/session";
 import { useColors } from "@/theme";
@@ -27,12 +27,19 @@ import { useColors } from "@/theme";
 export default function HomeScreen() {
   const client = useQueryClient();
   const [tab, setTab] = useState<HomeTab>("home");
+  const linked = useLocalSearchParams<{ tab?: HomeTab }>().tab;
   const [switcher, setSwitcher] = useState(false);
   const { workspace, isLoading, error, refetch } = useCurrentWorkspace();
   const notifications = useNotifications(workspace?.id);
   const unread = (notifications.data ?? []).filter(
     (n) => n.isRead !== true,
   ).length;
+
+  useEffect(() => {
+    if (!linked) return;
+    setTab(linked);
+    router.setParams({ tab: undefined });
+  }, [linked]);
 
   useRealtime("api/ws/user", (event) => {
     if (
@@ -52,6 +59,7 @@ export default function HomeScreen() {
           queryKey: qk.notifications(workspace.id),
         });
       void client.invalidateQueries({ queryKey: ["activity"] });
+      reloadAssignedTasks();
     } else if (
       [
         "WORKSPACE_ACCESS_REVOKED",

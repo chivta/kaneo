@@ -5095,6 +5095,9 @@
 			"someone": "Qualcuno",
 			"commentedOn": "ha commentato {{target}}"
 		},
+		"widget": {
+			"signedOut": "Accedi a Kaneo"
+		},
 		"myTasks": {
 			"title": "Le mie attività",
 			"by": {

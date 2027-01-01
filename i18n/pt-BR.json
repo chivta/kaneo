@@ -4993,6 +4993,9 @@
 				"viewer": "Pode visualizar projetos e tarefas"
 			}
 		},
+		"widget": {
+			"signedOut": "Entre no Kaneo"
+		},
 		"myTasks": {
 			"assigned_many": "{{count}} atribuídas",
 			"assigned_one": "{{count}} atribuída",

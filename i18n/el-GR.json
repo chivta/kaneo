@@ -5013,6 +5013,9 @@
 			"someone": "Κάποιος",
 			"commentedOn": "σχολίασε στο {{target}}"
 		},
+		"widget": {
+			"signedOut": "Συνδεθείτε στο Kaneo"
+		},
 		"myTasks": {
 			"title": "Οι εργασίες μου",
 			"by": {

@@ -4931,6 +4931,9 @@
 			"someone": "Seseorang",
 			"commentedOn": "berkomentar di {{target}}"
 		},
+		"widget": {
+			"signedOut": "Masuk ke Kaneo"
+		},
 		"myTasks": {
 			"title": "Tugas saya",
 			"by": {

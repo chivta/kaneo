@@ -5229,6 +5229,9 @@
 			"someone": "Кто-то",
 			"commentedOn": "прокомментировал {{target}}"
 		},
+		"widget": {
+			"signedOut": "Войдите в Kaneo"
+		},
 		"myTasks": {
 			"title": "Мои задачи",
 			"by": {

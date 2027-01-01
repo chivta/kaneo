@@ -64,7 +64,7 @@ import {
   createBoardEventHandlers,
   refreshProjectQuery,
 } from "@/lib/project-events";
-import { qk, useAction } from "@/lib/query";
+import { qk, reloadAssignedTasks, useAction } from "@/lib/query";
 import { useRealtime } from "@/lib/realtime";
 import { useRequiredSession } from "@/lib/session";
 import { STATUS_ARCHIVED, STATUS_PLANNED } from "@/lib/style";
@@ -113,9 +113,10 @@ export default function BoardScreen() {
 
   const boardEvents = useMemo(
     () =>
-      createBoardEventHandlers(
-        () => void refreshProjectQuery(client, qk.board(projectId)),
-      ),
+      createBoardEventHandlers(() => {
+        void refreshProjectQuery(client, qk.board(projectId));
+        reloadAssignedTasks();
+      }),
     [client, projectId],
   );
   useRealtime(

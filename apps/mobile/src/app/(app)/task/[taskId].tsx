@@ -47,7 +47,7 @@ import {
   createTaskEventHandlers,
   refreshProjectQuery,
 } from "@/lib/project-events";
-import { qk, useAction } from "@/lib/query";
+import { qk, reloadAssignedTasks, useAction } from "@/lib/query";
 import { useRealtime } from "@/lib/realtime";
 import { sessionStore, useRequiredSession } from "@/lib/session";
 import { createTaskImageCache } from "@/lib/task-image-cache";
@@ -95,8 +95,13 @@ export default function TaskScreen() {
   const caret = useCaretFollow(description.focused, description.formats);
   const [moveTargets, setMoveTargets] = useState<Option<string>[]>([]);
 
-  const taskEvents = createTaskEventHandlers(taskId, detail.refetch, () =>
-    refreshProjectQuery(client, qk.taskExtras(taskId)),
+  const taskEvents = createTaskEventHandlers(
+    taskId,
+    () => {
+      reloadAssignedTasks();
+      return detail.refetch();
+    },
+    () => refreshProjectQuery(client, qk.taskExtras(taskId)),
   );
   useRealtime(
     task ? `api/ws/${task.projectId}` : null,

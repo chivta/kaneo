@@ -69,6 +69,7 @@
 			"./plugins/with-gradle-memory",
 			"./plugins/with-release-signing",
 			"./plugins/with-permission-locales",
+			"./plugins/with-widget-icons",
 			[
 				"expo-build-properties",
 				{
@@ -76,6 +77,23 @@
 						"usesCleartextTraffic": false,
 						"extraProguardRules": "# expo-background-task uses WorkManager 2.9.1 / Room 2.5.0. SDK 58 enables R8, so keep their reflectively invoked constructors.\n-keep class * extends androidx.room.RoomDatabase { <init>(); }\n-keep class * extends androidx.work.InputMerger { <init>(); }"
 					}
+				}
+			],
+			[
+				"./plugins/with-android-widgets",
+				{
+					"widgets": [
+						{
+							"name": "TasksWidget",
+							"displayName": "My tasks",
+							"description": "Your open tasks, overdue first",
+							"android": {
+								"minWidth": 110,
+								"targetCellWidth": 2,
+								"targetCellHeight": 2
+							}
+						}
+					]
 				}
 			]
 		],

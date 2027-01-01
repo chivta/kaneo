@@ -10,29 +10,20 @@ import { Segmented } from "@/components/ui";
 import { userMessage } from "@/lib/api/client";
 import type { AssignedTask } from "@/lib/api/types";
 import { displayDueDate } from "@/lib/display-due-date";
-import { addDays, compareDays, parseDay, ticketId, today } from "@/lib/format";
+import { ticketId } from "@/lib/format";
 import { useAssignedTasks } from "@/lib/hooks";
 import { inset, useColors } from "@/theme";
 
-import { tasksByDueDate } from "./tasks-by-due-date";
+import { type DueBucket, dueGroups, dueLabel } from "./due-groups";
 
 type Grouping = "due" | "project" | "status";
-
-type DueBucket = "overdue" | "today" | "thisWeek" | "later" | "none";
-
-const DUE_ORDER: DueBucket[] = [
-  "overdue",
-  "today",
-  "thisWeek",
-  "later",
-  "none",
-];
 
 /** Groups carry a stable key; due-date groups are labelled at render time. */
 function group(
   tasks: AssignedTask[],
   by: Grouping,
 ): [string, AssignedTask[]][] {
+  if (by === "due") return dueGroups(tasks);
   const map = new Map<string, AssignedTask[]>();
   const add = (key: string, task: AssignedTask) => {
     const bucket = map.get(key);
@@ -40,24 +31,7 @@ function group(
     else map.set(key, [task]);
   };
   if (by === "project") tasks.forEach((t) => add(t.projectName, t));
-  else if (by === "status")
-    tasks.forEach((t) => add(t.statusName ?? t.status, t));
-  else {
-    tasks.forEach((t) => {
-      const now = today(t.dueDateTimeZone);
-      const weekEnd = addDays(now, 7);
-      const day = parseDay(displayDueDate(t));
-      if (!day) add("none", t);
-      else if (compareDays(day, now) < 0) add("overdue", t);
-      else if (compareDays(day, now) === 0) add("today", t);
-      else if (compareDays(day, weekEnd) < 0) add("thisWeek", t);
-      else add("later", t);
-    });
-    return DUE_ORDER.filter((k) => map.has(k)).map((k) => [
-      k,
-      tasksByDueDate(map.get(k)!),
-    ]);
-  }
+  else tasks.forEach((t) => add(t.statusName ?? t.status, t));
   return [...map.entries()];
 }
 
@@ -67,20 +41,6 @@ export function MyTasksTab({ workspaceId }: { workspaceId: string }) {
   const [by, setBy] = useState<Grouping>("due");
   const query = useAssignedTasks(workspaceId);
   const tasks = query.data?.tasks ?? [];
-  const dueLabel = (bucket: DueBucket) => {
-    switch (bucket) {
-      case "overdue":
-        return t("mobile:myTasks.due.overdue");
-      case "today":
-        return t("mobile:myTasks.due.today");
-      case "thisWeek":
-        return t("mobile:myTasks.due.thisWeek");
-      case "later":
-        return t("mobile:myTasks.due.later");
-      case "none":
-        return t("mobile:myTasks.due.none");
-    }
-  };
 
   return (
     <View style={{ flex: 1 }}>
@@ -142,7 +102,7 @@ export function MyTasksTab({ workspaceId }: { workspaceId: string }) {
           {group(tasks, by).map(([key, items]) => (
             <View key={key}>
               <ListGroupHeader
-                title={by === "due" ? dueLabel(key as DueBucket) : key}
+                title={by === "due" ? dueLabel(key as DueBucket, t) : key}
                 count={items.length}
                 danger={by === "due" && key === "overdue"}
               />

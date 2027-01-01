@@ -1,8 +1,12 @@
 import { QueryClient, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
+import { Platform } from "react-native";
 
 import { useToast } from "../components/toast";
 import { userMessage } from "./api/client";
+import { api } from "./api/endpoints";
+import type { Workspace } from "./api/types";
+import { sessionStore } from "./session";
 
 export const queryClient = new QueryClient({
   defaultOptions: {
@@ -45,6 +49,30 @@ export const qk = {
     ["search", workspaceId, q, type] as const,
 };
 
+/** The workspace the app is showing: the last one picked, else the first one. */
+export function currentWorkspaceId() {
+  const workspaces = queryClient.getQueryData<Workspace[]>(qk.workspaces);
+  const { lastWorkspaceId } = sessionStore.get().prefs;
+  return (workspaces?.find((w) => w.id === lastWorkspaceId) ?? workspaces?.[0])
+    ?.id;
+}
+
+/**
+ * Reloads My tasks even when its tab isn't mounted, which a plain invalidation would skip. The
+ * home screen widget redraws from this query.
+ */
+export function reloadAssignedTasks() {
+  const workspaceId = currentWorkspaceId();
+  if (Platform.OS !== "android" || !workspaceId) return;
+  queryClient
+    .fetchQuery({
+      queryKey: qk.assigned(workspaceId),
+      queryFn: () => api.assignedTasks(workspaceId),
+      staleTime: 0,
+    })
+    .catch(() => {});
+}
+
 /**
  * Runs a mutation, reports failures (and an optional success note) as a toast, then refreshes
  * every open query. Cheaper than tracking which query each change touches, and lists stay
@@ -64,7 +92,10 @@ export function useAction() {
       try {
         const result = await block();
         if (options.success) toast.show(options.success, "success");
-        if (options.refresh !== false) void client.invalidateQueries();
+        if (options.refresh !== false) {
+          void client.invalidateQueries();
+          reloadAssignedTasks();
+        }
         return result;
       } catch (e) {
         toast.show(userMessage(e), "error");

@@ -5095,6 +5095,9 @@
 			"someone": "Quelqu'un",
 			"commentedOn": "a commenté {{target}}"
 		},
+		"widget": {
+			"signedOut": "Connectez-vous à Kaneo"
+		},
 		"myTasks": {
 			"title": "Mes tâches",
 			"by": {

@@ -14,11 +14,17 @@ import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { AppState, Platform } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { NotificationOpener } from "@/components/notification-opener";
 import { ToastProvider, useToast } from "@/components/toast";
+import {
+  refreshTasksWidget,
+  scheduleTasksWidgetRefresh,
+  watchAssignedTasks,
+} from "@/features/widget/refresh-tasks-widget";
 import { onSessionExpired, userMessage } from "@/lib/api/client";
 import { signOut } from "@/lib/auth";
 import { setBackgroundChecks } from "@/lib/background";
@@ -59,6 +65,18 @@ export default function RootLayout() {
   useEffect(() => {
     if (loaded) void SplashScreen.hideAsync();
   }, [loaded]);
+
+  useEffect(() => {
+    void scheduleTasksWidgetRefresh();
+    const subscription = AppState.addEventListener("change", (state) => {
+      if (state === "background") void refreshTasksWidget();
+    });
+    const unwatch = Platform.OS === "android" ? watchAssignedTasks() : null;
+    return () => {
+      subscription.remove();
+      unwatch?.();
+    };
+  }, []);
 
   if (!loaded) return null;
 
